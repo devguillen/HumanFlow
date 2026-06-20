@@ -1,0 +1,43 @@
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# PHP / Laravel
+backend/vendor/
+backend/node_modules/
+backend/.phpunit.cache/
+backend/bootstrap/cache/*.php
+backend/storage/logs/*.log
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/public/*
+backend/public/storage
+backend/public/hot
+backend/composer.lock
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Docker
+docker/ssl/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Coverage
+backend/coverage/
+frontend/coverage/
