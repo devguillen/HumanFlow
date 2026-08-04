@@ -1,0 +1,14 @@
+Sistema web de gestão de RH corporativo, desenvolvido do zero — do schema do banco de dados à interface final.
+
+O sistema cobre todo o ciclo de vida do colaborador: cadastro com histórico de alterações e organograma montado por recursão sobre a hierarquia; férias com saldo por período aquisitivo — coluna gerada pelo PostgreSQL, que não diverge do que a aplicação calcula — com aprovação em duas etapas (gestor, depois RH) e calendário de sobreposição do time; avaliação 360° com autoavaliação, gestor e pares, e competências configuráveis por ciclo; documentos versionados com hash SHA-256, validade e assinatura eletrônica em storage S3; e log de auditoria imutável, gravado por um trait nos eventos do model, sem instrumentação. Inclui portal do colaborador, separado do painel por permissão real (não por ocultar botão na tela): rota restrita é barrada no guard e na policy.
+
+ARQUITETURA
+
+Frontend — SPA em Vue 3 com TypeScript e Composition API, Vite, Tailwind CSS, estado com Pinia, Vue Router com guards por permissão, gráficos em Chart.js e erros HTTP tratados centralmente no Axios. 19 telas e 15 componentes reutilizáveis.
+
+Backend — API REST em PHP 8.4 com Laravel 12 e Sanctum, autenticação por token com expiração e bloqueio após tentativas falhas. 9 módulos e 51 endpoints: autenticação, funcionários, departamentos, cargos, férias, avaliações, documentos, auditoria e dashboard. RBAC com 4 papéis e 34 permissões aplicadas por Policy. Repository Pattern e Service Layer separando dados e regra de negócio do HTTP. 204 testes automatizados (unitários e integração), 452 asserções.
+
+Banco de dados — Schema PostgreSQL 16 versionado em migrations, 27 tabelas (funcionários, cargos, períodos aquisitivos e férias, ciclos e avaliações, documentos e assinaturas, workflows, auditoria, papéis e permissões) e 94 índices, 44 compostos, para consultas por empresa e período. Cache e filas em Redis.
+
+Código-fonte, capturas de tela e demonstração em vídeo em:
+github.com/devguillen/HumanFlow
