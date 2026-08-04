@@ -1,346 +1,243 @@
-# HumanFlow — Enterprise HR Management System
+# HumanFlow
 
-> Sistema SaaS de Gestão de Recursos Humanos de nível corporativo, construído com PHP 8.4 + Laravel 12 + Vue 3 + PostgreSQL + Docker.
+Sistema de gestão de RH corporativo — funcionários, organograma, férias, avaliações 360°, documentos e auditoria, com painel administrativo e portal próprio do colaborador.
 
----
+## Demonstração
 
-## Visão Geral
+![HumanFlow — o sistema em uso](docs/linkedin/humanflow-uso.gif)
 
-HumanFlow é uma plataforma completa de RH projetada para demonstrar arquitetura de software corporativo moderno. O sistema cobre todo o ciclo de vida do colaborador — da admissão ao desligamento — com workflows de aprovação, avaliações 360°, gestão documental com assinatura eletrônica e dashboard executivo em tempo real.
+### Painel administrativo
 
----
+<table>
+  <tr>
+    <td><img src="docs/linkedin/telas/login.png" alt="Login" width="420"></td>
+    <td><img src="docs/linkedin/telas/admin-dashboard.png" alt="Dashboard" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Login</sub></td>
+    <td align="center"><sub>Dashboard — KPIs em cache Redis de 5 min</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/linkedin/telas/admin-employees.png" alt="Funcionários" width="420"></td>
+    <td><img src="docs/linkedin/telas/admin-employee.png" alt="Perfil do funcionário" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Funcionários — busca com debounce e filtros</sub></td>
+    <td align="center"><sub>Perfil — dados, vínculo e histórico de alterações</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/linkedin/telas/admin-orgchart.png" alt="Organograma" width="420"></td>
+    <td><img src="docs/linkedin/telas/admin-departments.png" alt="Departamentos" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Organograma — árvore recursiva sobre manager_id</sub></td>
+    <td align="center"><sub>Departamentos — hierarquia em árvore</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/linkedin/telas/admin-positions.png" alt="Cargos" width="420"></td>
+    <td><img src="docs/linkedin/telas/admin-vacations.png" alt="Férias" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Cargos — níveis e faixas salariais</sub></td>
+    <td align="center"><sub>Férias — workflow gestor → RH</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/linkedin/telas/admin-vac-modal.png" alt="Solicitação de férias" width="420"></td>
+    <td><img src="docs/linkedin/telas/admin-vac-calendar.png" alt="Calendário de férias" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Solicitação — saldo por período aquisitivo</sub></td>
+    <td align="center"><sub>Calendário — sobreposição de períodos do time</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/linkedin/telas/admin-evaluations.png" alt="Avaliações" width="420"></td>
+    <td><img src="docs/linkedin/telas/admin-cycles.png" alt="Ciclos de avaliação" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Avaliações 360° — auto, gestor e pares</sub></td>
+    <td align="center"><sub>Ciclos — competências configuráveis por ciclo</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/linkedin/telas/admin-documents.png" alt="Documentos" width="420"></td>
+    <td><img src="docs/linkedin/telas/admin-audit.png" alt="Auditoria" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Documentos — validade, versão e assinatura</sub></td>
+    <td align="center"><sub>Auditoria — log imutável de todo CRUD</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/linkedin/telas/admin-reports.png" alt="Relatórios" width="420"></td>
+    <td><img src="docs/linkedin/telas/admin-settings.png" alt="Configurações" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Relatórios</sub></td>
+    <td align="center"><sub>Configurações</sub></td>
+  </tr>
+</table>
 
-## Stack Tecnológica
+### Portal do colaborador
 
-| Camada      | Tecnologia                           |
-|-------------|--------------------------------------|
-| Backend     | PHP 8.4 + Laravel 12 + Sanctum       |
-| Frontend    | Vue 3 + Pinia + TailwindCSS + Vite   |
-| Banco       | PostgreSQL 16                        |
-| Cache/Queue | Redis 7.2                            |
-| Storage     | MinIO (S3-compatible)                |
-| Infra       | Docker + Docker Compose + Nginx      |
-| Testes      | PestPHP + Vitest                     |
-| CI/CD       | GitHub Actions                       |
+Mesma aplicação, outro escopo: o menu encolhe e as rotas restritas são barradas no guard e na policy — não escondidas na interface.
 
----
+<table>
+  <tr>
+    <td><img src="docs/linkedin/telas/employee-dashboard.png" alt="Dashboard do colaborador" width="420"></td>
+    <td><img src="docs/linkedin/telas/employee-orgchart.png" alt="Organograma" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Dashboard — repare no menu, sem Funcionários, Férias, Relatórios e Auditoria</sub></td>
+    <td align="center"><sub>Organograma</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/linkedin/telas/employee-evaluations.png" alt="Avaliações" width="420"></td>
+    <td><img src="docs/linkedin/telas/employee-documents.png" alt="Documentos" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Minhas avaliações</sub></td>
+    <td align="center"><sub>Documentos</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/linkedin/telas/employee-vac-calendar.png" alt="Calendário" width="420"></td>
+    <td><img src="docs/linkedin/telas/employee-profile.png" alt="Perfil" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Calendário de férias</sub></td>
+    <td align="center"><sub>Meu perfil</sub></td>
+  </tr>
+</table>
+
+## Funcionalidades
+
+- **Autenticação** — Sanctum com token expirável, bloqueio de conta após 5 tentativas, rate limit de 5 req/min no login
+- **Funcionários** — CRUD completo, busca com debounce, filtros por departamento e status, histórico de alterações e desligamento
+- **Organograma** — árvore recursiva construída a partir de `manager_id`, sem tabela auxiliar
+- **Departamentos e Cargos** — hierarquia em árvore, níveis e faixas salariais
+- **Férias** — saldo por período aquisitivo, em que o saldo é coluna gerada pelo PostgreSQL e não diverge do que a aplicação calcula; aprovação em duas etapas (gestor → RH) e calendário que expõe a sobreposição de períodos do time
+- **Avaliações** — ciclos 360° com autoavaliação, gestor e pares; competências configuráveis por ciclo
+- **Documentos** — versionamento com hash SHA-256, controle de validade e assinatura eletrônica sobre storage S3/MinIO
+- **Auditoria** — log imutável gravado por um trait nos eventos do model: todo CRUD entra no log sem instrumentar controller por controller
+- **RBAC** — 4 papéis e 34 permissões granulares aplicadas por Policy, com guard de rota no frontend
+- **Portal do colaborador** — área própria separada do painel por permissão real, não por ocultar botão na tela
+
+## Stack
+
+**Backend** — PHP 8.4 · Laravel 12 · Sanctum · PostgreSQL 16 · Redis 7.2 · Spatie Permission · PestPHP
+
+**Frontend** — Vue 3 · TypeScript · Vite · Tailwind CSS · Pinia · Vue Router · Chart.js · Axios
+
+**Infra** — Docker Compose (Nginx, PHP-FPM, Postgres, Redis, MinIO, Mailpit) · GitHub Actions · Trivy
+
+## Como rodar
+
+```bash
+cp .env.example .env
+docker compose up -d
+docker compose exec php composer install
+docker compose exec php php artisan migrate --seed
+docker compose exec php php artisan db:seed --class=DemoDataSeeder
+```
+
+- Frontend: http://localhost
+- API: http://localhost/api/v1
+- Mailpit: http://localhost:8025
+- MinIO: http://localhost:9001
+
+Contas de demonstração (senha `Password@123`):
+
+| Perfil | E-mail |
+|---|---|
+| Administrador | `admin@humanflow.com.br` |
+| RH | `rh@humanflow.com.br` |
+| Gestor | `gestor@humanflow.com.br` |
+| Colaborador | `colaborador@humanflow.com.br` |
+
+## Testes
+
+```bash
+docker compose exec php php artisan test          # 204 testes, 452 asserções
+docker compose exec php vendor/bin/pint --test    # lint (PSR-12)
+```
+
+204 testes automatizados no backend, entre unitários e de integração, cobrindo autenticação, CRUD de funcionários, departamentos, cargos, férias, avaliações, documentos, auditoria, dashboard, policies, services e regras de validação. O gate de cobertura de 80% está configurado no pipeline via Xdebug.
 
 ## Arquitetura
 
 ```
 HTTP Request
      │
-     ▼
- Nginx (Reverse Proxy)
+ Nginx (reverse proxy)
      │
      ├── /api/*  ──► PHP-FPM (Laravel 12)
      │                    │
-     │              ForceJsonResponse Middleware
-     │              Auth (Sanctum) Middleware
-     │              EnsureCompanyAccess Middleware
+     │              ForceJsonResponse → Sanctum → EnsureCompanyAccess
      │                    │
-     │               Controller (Api/V1/)
+     │               Controller (Api/V1/)  →  Form Request (validação)
      │                    │
-     │               Form Request (Validation)
+     │               Policy (autorização)
      │                    │
-     │               Policy (Authorization)
-     │                    │
-     │               Service Layer (Business Logic)
+     │               Service (regra de negócio)
      │                    │
      │            ┌───────┴────────┐
-     │            │                │
      │       Repository        Event Bus
-     │       (Eloquent)     (Listeners/Jobs)
+     │       (Eloquent)     (listeners em fila)
      │            │                │
-     │          Model          Notifications
-     │            │             (Email/DB)
-     │       PostgreSQL
+     │        PostgreSQL      Notifications
      │
-     └── /*     ──► Vue 3 SPA (Vite / Nginx Static)
+     └── /*     ──► Vue 3 SPA (Vite)
                          │
-                    Vue Router
+                    Vue Router (guards por permissão)
                          │
-                     Pinia Store
-                         │
-                    Axios (API Client)
+                    Pinia  →  Axios (interceptors 401/422/429/500)
 ```
 
-### Padrões Implementados
+**Padrões aplicados** — Repository Pattern com contratos, Service Layer separando regra de negócio do transporte HTTP, API Resources desacoplando a resposta do model, Policies por recurso, Events e Listeners em fila para comunicação entre domínios, e o trait `HasAuditLog` registrando todo CRUD. DTOs `readonly` e Form Requests estão aplicados no módulo de Funcionários, que serve de referência para os demais.
 
-- **Repository Pattern**: `RepositoryInterface` + `BaseRepository` + implementações Eloquent
-- **Service Layer**: toda regra de negócio encapsulada em Services injetados via DI
-- **DTOs**: objetos imutáveis (`readonly class`) para transferência entre camadas
-- **Form Requests**: validação declarativa em classes dedicadas
-- **API Resources**: transformação da resposta desacoplada do Model
-- **Policies**: autorização por recurso com RBAC via Spatie Permission
-- **Events/Listeners**: comunicação desacoplada entre domínios (ex: férias aprovadas → email)
-- **Audit Trait**: `HasAuditLog` registra automaticamente todo CRUD nos Models
-- **Multi-tenant ready**: `company_id` em todas as entidades principais
+## Decisões técnicas
 
----
-
-## Módulos
-
-| Módulo             | Funcionalidades                                                         |
-|--------------------|-------------------------------------------------------------------------|
-| **Dashboard**      | KPIs em tempo real, gráficos de headcount/turnover, alertas             |
-| **Funcionários**   | CRUD completo, timeline, organograma, importação/exportação Excel       |
-| **Departamentos**  | Hierarquia em árvore, org chart                                         |
-| **Cargos**         | Níveis, faixas salariais, CBO                                           |
-| **Férias**         | Saldo, solicitação, workflow 2-etapas, calendário, conflito de datas    |
-| **Avaliações**     | Ciclos 360°, competências configuráveis, ranking, histórico             |
-| **Documentos**     | Upload, versionamento, assinatura eletrônica interna, S3/MinIO          |
-| **Workflow**       | Motor genérico configurável por tipo, multi-step, com delegação         |
-| **Notificações**   | Email (Mailpit dev) + in-app, leitura, contagem de não lidas            |
-| **Auditoria**      | Log imutável de todas as ações, filtros por usuário/entidade/período    |
-| **RBAC**           | Admin / RH / Gestor / Colaborador, permissões granulares                |
-
----
-
-## Pré-requisitos
-
-- Docker 24+ e Docker Compose v2+
-- Git
-
----
-
-## Setup em 5 Minutos
-
-```bash
-# 1. Clone o repositório
-git clone https://github.com/seu-usuario/humanflow.git
-cd humanflow
-
-# 2. Configure as variáveis de ambiente
-cp .env.example .env
-
-# 3. Suba os containers
-docker compose up -d
-
-# 4. Instale dependências do backend
-docker compose exec php composer install --optimize-autoloader
-
-# 5. Configure o Laravel
-docker compose exec php php artisan key:generate
-docker compose exec php php artisan migrate --seed
-
-# 6. Instale dependências do frontend
-docker compose exec frontend npm install
-
-# 7. Acesse o sistema
-# → Frontend: http://localhost
-# → API:      http://localhost/api/v1
-# → Mailpit:  http://localhost:8025
-# → MinIO:    http://localhost:9001
-```
-
-### Contas de Acesso (Demo)
-
-| Perfil        | E-mail                        | Senha          |
-|---------------|-------------------------------|----------------|
-| Administrador | admin@humanflow.com.br        | Password@123   |
-| RH            | rh@humanflow.com.br           | Password@123   |
-| Gestor        | gestor@humanflow.com.br       | Password@123   |
-| Colaborador   | colaborador@humanflow.com.br  | Password@123   |
-
----
-
-## Rotas da API (v1)
-
-```
-POST   /api/v1/auth/login
-GET    /api/v1/auth/me
-POST   /api/v1/auth/logout
-
-GET    /api/v1/dashboard
-
-GET    /api/v1/employees
-POST   /api/v1/employees
-GET    /api/v1/employees/org-chart
-GET    /api/v1/employees/{uuid}
-PUT    /api/v1/employees/{uuid}
-POST   /api/v1/employees/{uuid}/terminate
-GET    /api/v1/employees/{uuid}/history
-
-GET    /api/v1/departments/tree
-GET    /api/v1/departments
-POST   /api/v1/departments
-
-GET    /api/v1/vacations
-POST   /api/v1/vacations
-GET    /api/v1/vacations/calendar?year=&month=
-GET    /api/v1/vacations/entitlements
-POST   /api/v1/vacations/{uuid}/approve/manager
-POST   /api/v1/vacations/{uuid}/approve/hr
-POST   /api/v1/vacations/{uuid}/reject
-
-GET    /api/v1/evaluations/cycles
-POST   /api/v1/evaluations/cycles
-GET    /api/v1/evaluations/cycles/{id}/summary
-GET    /api/v1/evaluations
-POST   /api/v1/evaluations/{uuid}/submit
-
-GET    /api/v1/documents
-POST   /api/v1/documents
-GET    /api/v1/documents/{uuid}/download
-POST   /api/v1/documents/{uuid}/sign
-DELETE /api/v1/documents/{uuid}
-
-GET    /api/v1/audit
-GET    /api/v1/notifications
-POST   /api/v1/notifications/mark-all-read
-```
-
----
-
-## Testes
-
-```bash
-# Backend — PestPHP
-docker compose exec php php artisan test --parallel
-
-# Com cobertura de código
-docker compose exec php php artisan test --coverage --min=80
-
-# Frontend — Vitest
-docker compose exec frontend npm run test
-
-# Lint (PHP)
-docker compose exec php vendor/bin/pint --test
-
-# Type check (TypeScript)
-docker compose exec frontend npm run type-check
-```
-
----
-
-## Estrutura de Pastas
-
-```
-humanflow/
-├── backend/                    # Laravel 12
-│   ├── app/
-│   │   ├── DTOs/               # Data Transfer Objects (readonly)
-│   │   ├── Events/             # Domain events
-│   │   ├── Exceptions/         # BusinessException, etc.
-│   │   ├── Http/
-│   │   │   ├── Controllers/Api/V1/
-│   │   │   ├── Middleware/
-│   │   │   ├── Requests/       # Form Requests (validation)
-│   │   │   └── Resources/      # API Resources (response transformation)
-│   │   ├── Listeners/          # Event handlers (queued)
-│   │   ├── Models/             # Eloquent models
-│   │   ├── Notifications/      # Email + database notifications
-│   │   ├── Policies/           # Authorization policies
-│   │   ├── Providers/          # Service/Event providers
-│   │   ├── Repositories/
-│   │   │   ├── Contracts/      # Interfaces
-│   │   │   └── Eloquent/       # Implementations
-│   │   ├── Rules/              # Custom validation rules (CPF, etc.)
-│   │   ├── Services/           # Business logic layer
-│   │   └── Traits/             # HasAuditLog, etc.
-│   ├── config/humanflow.php    # Domain configuration
-│   ├── database/
-│   │   ├── factories/          # Eloquent factories (testing)
-│   │   ├── migrations/         # 14 migrations completas
-│   │   └── seeders/            # Roles, permissions, demo data
-│   ├── routes/api.php          # API routes v1
-│   └── tests/                  # PestPHP feature + unit tests
-│
-├── frontend/                   # Vue 3 + Vite
-│   └── src/
-│       ├── api/                # Axios modules por recurso
-│       ├── assets/css/         # TailwindCSS + custom utilities
-│       ├── components/         # Componentes reutilizáveis
-│       │   ├── charts/         # Chart.js (GrowthChart, HeadcountChart)
-│       │   ├── dashboard/      # KpiCard, PendingActionItem
-│       │   ├── employees/      # Avatar, StatusBadge, LevelBadge
-│       │   ├── layout/         # Sidebar, Header, UserMenu
-│       │   ├── notifications/  # NotificationsPanel
-│       │   └── ui/             # Pagination, EmptyState, AlertBanner
-│       ├── layouts/            # AppLayout
-│       ├── router/             # Vue Router com guards
-│       ├── stores/             # Pinia stores (auth, employees, dashboard)
-│       ├── types/              # TypeScript interfaces
-│       └── views/              # Páginas por módulo
-│
-├── docker/
-│   ├── nginx/                  # nginx.conf + default.conf
-│   ├── php/                    # Dockerfile PHP 8.4 + php.ini
-│   └── postgres/               # init.sql (extensions)
-│
-├── .github/workflows/ci.yml    # GitHub Actions (test + build + security)
-└── docker-compose.yml
-```
-
----
-
-## Decisões Técnicas
-
-### Backend
-
-| Decisão | Alternativa considerada | Motivo da escolha |
+| Decisão | Alternativa considerada | Motivo |
 |---|---|---|
-| Repository Pattern | Eloquent direto no controller | Testabilidade, troca de ORM, contratos claros |
-| DTOs `readonly` | Arrays/Requests direto | Imutabilidade, type safety, autocompletion |
-| Spatie Permission | ACL manual | Maturidade, cache nativo, guards múltiplos |
+| Repository Pattern | Eloquent direto no controller | Testabilidade, contratos claros |
+| Saldo de férias como coluna gerada | Cálculo na aplicação | O banco garante que o saldo não diverge |
 | `HasAuditLog` trait | Spatie ActivityLog | Controle total do schema, sem overhead extra |
-| PostgreSQL | MySQL | Full-text search nativo, UUID gerado por DB, JSON avançado |
-| Redis para cache/queue | Database driver | Performance em produção, pub/sub nativo |
+| Spatie Permission | ACL manual | Maturidade, cache nativo, guards múltiplos |
+| PostgreSQL | MySQL | Colunas geradas, UUID no banco, JSON avançado |
+| Redis para cache e filas | Database driver | Performance e pub/sub nativo |
+| Pinia | Vuex | API moderna e melhor suporte a TypeScript |
+| Axios interceptors | Fetch API | Tratamento centralizado de 401/422/429/500 |
 
-### Frontend
+## Banco de dados
 
-| Decisão | Alternativa | Motivo |
-|---|---|---|
-| Pinia | Vuex | API moderna, TypeScript nativo, devtools melhores |
-| TailwindCSS | Bootstrap/MUI | Utility-first = customização total sem conflitos |
-| `@vueuse/core` | Implementação manual | Composables battle-tested (onClickOutside, useDark, etc.) |
-| Axios interceptors | Fetch API | Interceptação centralizada de erros 401/422/429/500 |
-| Code splitting por rota | Bundle único | Performance em produção (LCP) |
+Schema PostgreSQL 16 versionado em migrations: 27 tabelas — funcionários, departamentos, cargos, períodos aquisitivos e férias, ciclos e avaliações, documentos e assinaturas, workflows de aprovação, log de auditoria, papéis e permissões — e 94 índices, 44 deles compostos, voltados a consultas por empresa e período.
 
----
+## Segurança
 
-## Segurança (OWASP)
+- **Broken Access Control** — Policies por recurso, `Gate::before` para admin, escopo por empresa em middleware
+- **Cryptographic Failures** — Bcrypt para senhas, SHA-256 para hash de documentos
+- **Injection** — Eloquent com bindings parametrizados e validação de entrada
+- **Auth Failures** — Bloqueio de conta após 5 tentativas, tokens Sanctum com expiração
+- **Logging** — Trilha de auditoria imutável em todas as operações
+- **Rate Limiting** — 60 req/min geral, 5 req/min no login
+- **Security Misconfiguration** — Headers HTTP e CSP no Nginx
 
-- [x] **A01 Broken Access Control** — Policies granulares + Gate::before para admin
-- [x] **A02 Cryptographic Failures** — Bcrypt para senhas, SHA-256 para hashes de documentos
-- [x] **A03 Injection** — Eloquent ORM com bindings parametrizados, validação de entrada
-- [x] **A05 Security Misconfiguration** — Headers HTTP no Nginx, tokens expiráveis
-- [x] **A07 Auth Failures** — Account lockout após 5 tentativas, tokens Sanctum com expiração
-- [x] **A09 Logging/Monitoring** — Audit trail completo em todas as operações
-- [x] **Rate Limiting** — 60 req/min geral, 5 req/min no login
-- [x] **CORS** — Configurado via Sanctum stateful domains
-- [x] **XSS** — DOMPurify no frontend, Content-Security-Policy no Nginx
-
----
-
-## CI/CD Pipeline
+## CI/CD
 
 ```
 push/PR → GitHub Actions
     ├── backend:  composer install → migrate → seed → pest --coverage --min=80 → pint
-    ├── frontend: npm ci → type-check → lint → vitest → build
-    ├── docker:   build PHP image → build frontend image → push GHCR
+    ├── frontend: npm ci → lint → build
+    ├── docker:   build das imagens → push GHCR
     └── security: trivy scan (CRITICAL/HIGH)
 ```
 
----
+## Roadmap
 
-## Roadmap (Próximas Versões)
-
-- [ ] PDF gerado server-side (DomPDF) — contratos, relatórios, avaliações
-- [ ] Exportação Excel (Maatwebsite) — todos os módulos
-- [ ] Integração ponto eletrônico
+- [ ] Ponderação da nota de avaliação pelo peso de cada competência (o peso já é validado e persistido, mas o cálculo ainda é média simples)
+- [ ] `tsconfig.json` e type-check de fato no pipeline
+- [ ] Testes de frontend com Vitest
+- [ ] Exportação Excel e PDF gerado server-side
 - [ ] Módulo de folha de pagamento
-- [ ] App mobile (Capacitor)
 - [ ] SSO (SAML 2.0 / OAuth 2.0)
 
 ---
 
-## Contribuição
-
-Este projeto é um portfólio profissional. Issues e PRs são bem-vindos para demonstração de colaboração em código aberto.
-
----
-
-*Construído com foco em arquitetura corporativa, escalabilidade e manutenibilidade.*
+Projeto de portfólio. Issues e sugestões são bem-vindas.
